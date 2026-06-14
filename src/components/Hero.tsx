@@ -16,22 +16,18 @@ import {
 } from "lucide-react";
 import { ASSETS, EVENT_TYPES } from "@/lib/constants";
 import { useApp } from "@/context/AppContext";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 import type { Duration, EventType } from "@/lib/types";
 
 export function Hero() {
   return (
     <section className="relative min-h-[100dvh] overflow-hidden">
-      {/* Video background */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 h-full w-full scale-105 object-cover"
+      <BackgroundVideo
+        src={ASSETS.video1}
         poster={ASSETS.photos[0]}
-      >
-        <source src={ASSETS.video1} type="video/mp4" />
-      </video>
+        className="absolute inset-0 h-full w-full scale-105 object-cover"
+        wrapperClassName="absolute inset-0 overflow-hidden"
+      />
 
       {/* Layered overlays */}
       <div className="hero-v2-overlay absolute inset-0" />

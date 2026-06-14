@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { EVENT_PACKAGES, ASSETS } from "@/lib/constants";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 
 export function EventPackagesSection() {
   return (
@@ -61,16 +62,12 @@ export function EventPackagesSection() {
 
 function EventShowcase() {
   return (
-    <div className="relative mt-16 overflow-hidden rounded-3xl">
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
+    <div className="relative mt-16 min-h-[320px] overflow-hidden rounded-3xl md:min-h-[400px]">
+      <BackgroundVideo
+        src={ASSETS.video2}
+        poster={ASSETS.photos[1]}
         className="absolute inset-0 h-full w-full object-cover"
-      >
-        <source src={ASSETS.video2} type="video/mp4" />
-      </video>
+      />
       <div className="absolute inset-0 bg-navy/70" />
       <div className="relative z-10 flex min-h-[320px] flex-col items-center justify-center p-8 text-center md:min-h-[400px]">
         <p className="mb-2 text-sm tracking-widest text-cyan-soft uppercase">
