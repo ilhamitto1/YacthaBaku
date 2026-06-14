@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0a1628;
+  --color-navy-light: #122240;
+  --color-ocean: #1a4a7a;
+  --color-ocean-light: #2d6a9f;
+  --color-cyan-soft: #7dd3fc;
+  --color-cyan-glow: #22d3ee;
+  --color-orange: #f97316;
+  --color-orange-dark: #ea580c;
+  --color-gold: #d4a853;
+  --color-gold-light: #f0d78c;
+  --font-display: "Georgia", "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, sans-serif;
+  --font-syne: "Syne", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-outfit), var(--font-body);
+  background-color: var(--color-navy);
+  color: white;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hero {
+  font-family: var(--font-syne), sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.gradient-hero {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 22, 40, 0.7) 0%,
+    rgba(10, 22, 40, 0.85) 50%,
+    rgba(10, 22, 40, 0.95) 100%
+  );
+}
+
+.gradient-ocean {
+  background: linear-gradient(135deg, #0a1628 0%, #1a4a7a 50%, #122240 100%);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(10, 22, 40, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #f0d78c, #d4a853, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-orange px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-orange-dark hover:shadow-lg hover:shadow-orange/30 active:scale-95;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-white/20 active:scale-95;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-navy transition-all duration-300 hover:bg-gold-light active:scale-95;
+}
+
+.section-padding {
+  @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+}
+
+.card-premium {
+  @apply rounded-2xl border border-white/10 bg-navy-light/80 p-6 transition-all duration-300 hover:border-cyan-soft/30 hover:shadow-xl hover:shadow-cyan-soft/5;
+}
+
+input, select, textarea {
+  @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder-white/40 outline-none transition-all focus:border-cyan-soft/50 focus:ring-2 focus:ring-cyan-soft/20;
+}
+
+select option {
+  background: #122240;
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a1628;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a4a7a;
+  border-radius: 3px;
+}
+
+.masonry-grid {
+  columns: 1;
+  column-gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    columns: 3;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Hero v2 — editorial cinematic */
+.hero-v2-overlay {
+  background:
+    linear-gradient(105deg, rgba(6, 12, 24, 0.97) 0%, rgba(6, 12, 24, 0.88) 42%, rgba(6, 12, 24, 0.35) 68%, rgba(6, 12, 24, 0.15) 100%);
+}
+
+.hero-v2-grid-bg {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-booking-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 247, 255, 0.94) 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 32px 64px -16px rgba(0, 0, 0, 0.55),
+    0 0 80px rgba(249, 115, 22, 0.08);
+}
+
+.hero-booking-card input,
+.hero-booking-card select {
+  @apply rounded-lg border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:border-orange focus:ring-orange/20;
+}
+
+.hero-booking-card select option {
+  background: white;
+  color: #0f172a;
+}
+
+.hero-stat-pill {
+  @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium tracking-wide text-white/70 backdrop-blur-sm;
+}
+
+@keyframes hero-line-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hero-accent-line {
+  transform-origin: left;
+  animation: hero-line-grow 1s ease-out 0.6s forwards;
+  transform: scaleX(0);
+}
